@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Mother Language Academy</title>
+  <meta name="description" content="Get in touch with Mother Language Academy about Persian/Dari classes, levels and books.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="about.html">Mother Language Academy
+        <span lang="fa" dir="rtl">آکادمی زبان مادری</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Contact us</h1>
+      <p>Questions about classes, levels or books? Send us a message and we will reply as soon as we can.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <div class="grid">
+
+        <section class="card">
+          <h2>Send a message</h2>
+          <form id="contact-form">
+            <label>Your name
+              <input type="text" name="name" autocomplete="name" required>
+            </label>
+            <label>Your email
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label>Subject
+              <select name="subject">
+                <option>Classes and registration</option>
+                <option>Books</option>
+                <option>Partnership</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Message
+              <textarea name="message" required></textarea>
+            </label>
+            <button class="button" type="submit">Send message</button>
+            <p class="note">Sending opens your email app with the message ready to go.</p>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Other ways to reach us</h2>
+          <!-- TODO: replace the placeholder details below with MLA's real ones -->
+          <p><strong>Email</strong><br>
+            <a id="email-link" href="#">info@example.com</a></p>
+          <p><strong>WhatsApp</strong><br>
+            To be added</p>
+          <p><strong>Class times</strong><br>
+            Classes are held online. Please ask us for the current timetable.</p>
+          <p>New to MLA? <a href="about.html">Read about us</a> first.</p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>&copy; 2026 Mother Language Academy</span>
+      <span><a href="about.html">About</a> &middot; <a href="contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // TODO: change this to MLA's real contact address (one place only).
+    var CONTACT_EMAIL = "info@example.com";
+
+    var emailLink = document.getElementById("email-link");
+    emailLink.textContent = CONTACT_EMAIL;
+    emailLink.href = "mailto:" + CONTACT_EMAIL;
+
+    document.getElementById("contact-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var f = event.target;
+      var body = f.message.value + "\n\nFrom: " + f.name.value + " (" + f.email.value + ")";
+      window.location.href = "mailto:" + CONTACT_EMAIL +
+        "?subject=" + encodeURIComponent(f.subject.value) +
+        "&body=" + encodeURIComponent(body);
+    });
+  </script>
+
+</body>
+</html>
